@@ -17,11 +17,13 @@ body {
   color: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 18px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .theater {
@@ -489,4 +491,99 @@ body {
   padding: 5px 8px;
   font-size: 12px;
   max-width: 150px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .theater {
+    gap: 10px;
+  }
+
+  .hud-top {
+    top: 8%;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .live-badge, .popcorn-pill {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    padding: 5px 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 58%;
+  }
+
+  .btn-skip-to-movie {
+    bottom: 9%;
+    right: 12px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .start-card {
+    padding: 20px 16px;
+  }
+
+  .btn-primary {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 12px;
+    justify-content: space-between;
+  }
+
+  .timeline {
+    order: -1;
+    flex: 1 1 100%;
+    height: 10px;
+  }
+
+  .chapter {
+    width: 14px;
+    height: 14px;
+  }
+
+  .controls-left, .controls-right {
+    gap: 6px;
+  }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .timecode {
+    font-size: 11px;
+    min-width: 76px;
+  }
+
+  .voice-select-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) and (orientation: portrait) {
+  .stage {
+    aspect-ratio: auto;
+    height: min(68dvh, 540px);
+  }
+
+  .letterbox {
+    height: 4.5%;
+  }
+
+  .video-cinema-wrap {
+    inset: 4.5% 0;
+  }
 }
