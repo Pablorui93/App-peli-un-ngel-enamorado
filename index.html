@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estreno de Cine — Un ángel enamorado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="theater">
+    <div class="stage" id="stage">
+      <!-- Capas de escenas con movimiento continuo 60fps -->
+      <div class="scene active" data-scene="0">
+        <img src="assets/01_entrada_cine.jpg" alt="Entrada del cine con alfombra roja y barandas" />
+      </div>
+      <div class="scene" data-scene="1">
+        <img src="assets/02_pasarela_alfombra_roja.jpg" alt="Recorrido por la alfombra roja entre barandas" />
+      </div>
+      <div class="scene" data-scene="2">
+        <img class="scene-bg-cinema" src="assets/02_pasarela_alfombra_roja.jpg" alt="Alfombra roja y pochoclos del cine" />
+        <div class="video-cinema-wrap">
+          <video
+            id="presenterVideo"
+            src="assets/presentador.mp4?v=3"
+            playsinline
+            preload="auto"
+          ></video>
+        </div>
+        <button id="goToMovieBtn" class="btn-skip-to-movie">Pasar a la película →</button>
+      </div>
+      <div class="scene" data-scene="3">
+        <img src="assets/04_angel_enamorado.jpg" alt="Inicio de la película Un ángel enamorado" />
+      </div>
+
+      <!-- Atmósfera cinematográfica: destello de proyector, viñeta, grano y partículas -->
+      <canvas id="particles"></canvas>
+      <div class="light-leak" id="lightLeak"></div>
+      <div class="film-grain"></div>
+      <div class="vignette"></div>
+      <div class="letterbox top"></div>
+      <div class="letterbox bottom"></div>
+
+      <!-- Insignia de escena y ambiente de pochoclos -->
+      <div class="hud-top">
+        <div class="live-badge" id="sceneBadge">EXTERIOR DEL CINE • ALFOMBRA ROJA</div>
+        <div class="popcorn-pill" title="Ambiente de sala con pochoclos">
+          <span class="popcorn-icon">🍿</span>
+          <span>Función Especial</span>
+        </div>
+      </div>
+
+      <!-- Indicador de voz y subtítulos sincronizados -->
+      <div class="dialogue-overlay" id="dialogueOverlay">
+        <div class="voice-meter" id="voiceMeter" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="subtitle" id="subtitleText"></p>
+      </div>
+
+      <!-- Placa de título final de la película -->
+      <div class="movie-title-card" id="movieTitleCard">
+        <span class="presents">PRESENTA</span>
+        <h1>Un ángel enamorado</h1>
+        <p class="tagline">La función está por comenzar</p>
+      </div>
+
+      <!-- Pantalla inicial para habilitar audio/voz en el navegador -->
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-card">
+          <p class="eyebrow">ESTRENOS DE CINE • PRESENTACIÓN INTERACTIVA</p>
+          <h2>Un ángel enamorado</h2>
+          <button id="startBtn" class="btn-primary">▶ Iniciar Función</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles del reproductor -->
+    <footer class="controls">
+      <div class="controls-left">
+        <button id="rewindBtn" class="btn-icon" title="Retroceder 10s (←)">⏪</button>
+        <button id="playPauseBtn" class="btn-icon" title="Pausar / Reanudar">⏸</button>
+        <button id="forwardBtn" class="btn-icon" title="Adelantar 10s (→)">⏩</button>
+        <button id="restartBtn" class="btn-icon" title="Reiniciar función">↺</button>
+        <span class="timecode" id="timecode">00:00 / 01:55</span>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-fill" id="timelineFill"></div>
+        <button class="chapter" style="left: 0%" data-time="0" title="Entrada del cine"></button>
+        <button class="chapter" style="left: 4.3%" data-time="5" title="Pasarela alfombra roja"></button>
+        <button class="chapter" style="left: 8.7%" data-time="10" title="Presentador: intro y recomendación"></button>
+        <button class="chapter" style="left: 93%" data-time="107" title="Paso a la película"></button>
+      </div>
+
+      <div class="controls-right">
+        <label class="voice-select-wrap" title="Voz del presentador">
+          <span>🎙️</span>
+          <select id="voiceSelect"></select>
+        </label>
+        <button id="muteBtn" class="btn-icon" title="Silenciar / Activar audio">🔊</button>
+        <button id="fullscreenBtn" class="btn-icon" title="Pantalla completa (F)">⛶</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
